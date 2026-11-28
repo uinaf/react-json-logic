@@ -26,6 +26,7 @@ export function JsonLogicBuilder({
   data = {},
   onDataError,
 }: JsonLogicBuilderProps) {
+  // SAFETY: a fresh callback must not report the same failed input again.
   const onDataErrorRef = useRef(onDataError);
   onDataErrorRef.current = onDataError;
 
@@ -51,6 +52,7 @@ export function JsonLogicBuilder({
   const failedRaw: string | null = parseResult.ok ? null : parseResult.raw;
   useEffect(() => {
     if (failedRaw === null) {
+      // SAFETY: recovery clears the dedupe key, so the same input reports again once it fails again.
       lastReportedRaw.current = null;
 
       return;

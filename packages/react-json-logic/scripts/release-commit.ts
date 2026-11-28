@@ -22,6 +22,7 @@ function oid(value: unknown): string {
   return value;
 }
 
+// SAFETY: npm's prepare runs first; only its version edit may enter the signed commit.
 export async function prepare(_config: unknown, context: Context): Promise<void> {
   const { cwd, env, nextRelease } = context;
   const expected = oid(env.GITHUB_SHA);
@@ -63,6 +64,7 @@ export async function prepare(_config: unknown, context: Context): Promise<void>
     throw new Error("release preparation must change only the package version");
   }
 
+  // SAFETY: GitHub signs this commit and rejects a moved branch atomically; a preflight read of main would race.
   const response = await fetch("https://api.github.com/graphql", {
     method: "POST",
     signal: AbortSignal.timeout(30_000),
@@ -110,6 +112,7 @@ export async function prepare(_config: unknown, context: Context): Promise<void>
     }
   }
 
+  // SAFETY: main may advance after the mutation; tag the returned commit, never the moving branch.
   const committed = oid(record(record(record(result.data).createCommitOnBranch).commit).oid);
 
   git("fetch", "origin", committed);
