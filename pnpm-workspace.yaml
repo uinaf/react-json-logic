@@ -21,5 +21,5 @@ peerDependencyRules:
     vite: "*"
     vitest: "*"
 minimumReleaseAgeExclude:
-  - "@uinaf/oxlint-config"
-  - "@uinaf/oxlint-plugin-no-comments"
+  - "@putdotio/*"
+  - "@uinaf/*"
