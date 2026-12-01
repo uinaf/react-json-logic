@@ -56,7 +56,7 @@
     "@uinaf/oxlint-config": "1.0.5",
     "@vitest/coverage-v8": "catalog:",
     "bumpp": "^12.0.0",
-    "jsdom": "^30.0.0",
+    "jsdom": "^31.0.0",
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "typescript": "^7.0.2",
