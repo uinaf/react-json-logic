@@ -43,7 +43,7 @@ jobs:
 
       - name: Scan
         if: ${{ !cancelled() }}
-        uses: uinaf/.github/.github/actions/scan@19186a26f750505084574dc9bd46cd53d7012136 # v4.0.3
+        uses: uinaf/.github/.github/actions/scan@2997e8f1e620674296bf32c95eb224ec07bc782e # v4.0.4
 
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[skip ci]')
@@ -52,7 +52,7 @@ jobs:
     permissions:
       contents: read
       id-token: write
-    uses: uinaf/.github/.github/workflows/release-npm.yml@19186a26f750505084574dc9bd46cd53d7012136 # v4.0.3
+    uses: uinaf/.github/.github/workflows/release-npm.yml@2997e8f1e620674296bf32c95eb224ec07bc782e # v4.0.4
     with:
       pack-command: vp pack
       working-directory: packages/react-json-logic
