@@ -25,7 +25,3 @@ Root docs (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`) need `pnpm exec vp fmt -
 
 npm Trusted Publishing is registered to `.github/workflows/ci.yml` and the `release` Environment. Renaming either breaks publishing.
 
-## Repository skills
-
-- React effect changes: [react-ban-use-effect](.agents/skills/react-ban-use-effect/SKILL.md).
-- React feature and bug verification or diagnostics: [react-doctor](.agents/skills/react-doctor/SKILL.md).
