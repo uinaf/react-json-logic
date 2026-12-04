@@ -75,28 +75,23 @@ function walk(
   }
 
   const obj = node as Record<string, unknown>;
-  const keys = Object.keys(obj);
+  const [key, ...rest] = Object.keys(obj);
 
-  if (keys.length === 0) {
+  if (key === undefined) {
     return;
   }
 
-  if (keys.length > 1) {
+  if (rest.length > 0) {
     if (isArrayElement) {
       return;
     }
 
+    const keys = [key, ...rest];
     errors.push({
       path,
       message: `Operator object should have exactly one key, found ${keys.length}: ${keys.join(", ")}`,
     });
 
-    return;
-  }
-
-  const [key] = keys;
-
-  if (key === undefined) {
     return;
   }
 

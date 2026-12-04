@@ -49,24 +49,19 @@ export function JsonLogicBuilder({
   }, [data]);
 
   const lastReportedRaw = useRef<string | null>(null);
-  const failedRaw: string | null = parseResult.ok ? null : parseResult.raw;
   useEffect(() => {
-    if (failedRaw === null) {
+    if (parseResult.ok) {
       // SAFETY: recovery clears the dedupe key, so the same input reports again once it fails again.
       lastReportedRaw.current = null;
 
       return;
     }
 
-    if (lastReportedRaw.current === failedRaw) {
+    if (lastReportedRaw.current === parseResult.raw) {
       return;
     }
 
-    lastReportedRaw.current = failedRaw;
-
-    if (parseResult.ok) {
-      return;
-    }
+    lastReportedRaw.current = parseResult.raw;
 
     const cb = onDataErrorRef.current;
 
@@ -75,7 +70,7 @@ export function JsonLogicBuilder({
     } else {
       console.warn("[react-json-logic] data prop is not valid JSON:", parseResult.error);
     }
-  }, [failedRaw, parseResult]);
+  }, [parseResult]);
 
   const parsedData: JsonLogicData = parseResult.ok ? parseResult.data : {};
 

@@ -11,21 +11,17 @@ Setup and `pnpm verify`: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 - Fast loop in `packages/react-json-logic`: `pnpm exec vp check`, `pnpm exec vp test`, and `pnpm exec vp pack`.
 - Package scripts call bare `vp`.
-- Import test utilities from `vite-plus/test`.
 
 Root docs (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`) need `pnpm exec vp fmt --check <file>`; every other change needs `pnpm verify`.
 
 ## Conventions
 
-- **Headless.** Ship no CSS. A new `data-rjl-*` attribute goes in the [styling table](packages/react-json-logic/README.md#styling).
 - **Base UI primitives.** Dropdowns use `Select` (`@base-ui/react/select`); the accessor field uses `Autocomplete` (`@base-ui/react/autocomplete`). Both render through portals.
 - **Controlled.** `value` and `onChange` are the only source of truth for the rule.
 - **Small public API.** A new export in [`src/index.ts`](packages/react-json-logic/src/index.ts) is an API decision.
-- Filenames are kebab-case. `components/any.tsx` is the recursive operator dispatcher.
+- `components/any.tsx` is the recursive operator dispatcher.
 
 ## Releases
-
-A push to `main` publishes to npm when the commit type calls for it ([`.releaserc.json`](.releaserc.json)); pick the type for the release it should cause.
 
 npm Trusted Publishing is registered to `.github/workflows/ci.yml` and the `release` Environment. Renaming either breaks publishing.
 

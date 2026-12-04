@@ -1,11 +1,3 @@
-/* ====================================================================
-   Local dev harness for `react-json-logic`.
-   This is not a public-facing site. It exists so library devs can
-   exercise the headless component while iterating on the package.
-   The data-rjl-* block at the bottom doubles as a styling reference
-   for library consumers.
-   ==================================================================== */
-
 @import url("https://cdn.uinaf.dev/fonts/berkeley-mono/variable/font.css");
 
 :root {
@@ -216,8 +208,6 @@ pre {
   align-items: baseline;
   gap: 8px;
 }
-
-/* Public data-* styling contract for the headless library. */
 
 [data-rjl-builder] {
   display: flex;

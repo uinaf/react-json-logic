@@ -26,6 +26,7 @@ export default defineConfig({
       "no-console": "off",
       "quality/no-unknown-returns": "off",
       "typescript/no-unsafe-type-assertion": "off",
+      "unicorn/filename-case": ["error", { case: "kebabCase" }],
     },
   },
   fmt: {},
