@@ -13,13 +13,6 @@ overrides:
   undici@>=7.0.0 <7.29.0: 8.14.1
   vite@*: "catalog:"
   vitest@*: "catalog:"
-peerDependencyRules:
-  allowAny:
-    - vite
-    - vitest
-  allowedVersions:
-    vite: "*"
-    vitest: "*"
 minimumReleaseAgeExclude:
   - "@putdotio/*"
   - "@uinaf/*"
