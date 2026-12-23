@@ -20,8 +20,3 @@ Root docs (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`) need `pnpm exec vp fmt -
 - **Controlled.** `value` and `onChange` are the only source of truth for the rule.
 - **Small public API.** A new export in [`src/index.ts`](packages/react-json-logic/src/index.ts) is an API decision.
 - `components/any.tsx` is the recursive operator dispatcher.
-
-## Releases
-
-npm Trusted Publishing is registered to `.github/workflows/ci.yml` and the `release` Environment. Renaming either breaks publishing.
-
