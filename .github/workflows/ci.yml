@@ -1,3 +1,4 @@
+# npm trusted publishing expects this file name and the `release` environment. Rename either and publishing breaks.
 name: CI
 
 on:
