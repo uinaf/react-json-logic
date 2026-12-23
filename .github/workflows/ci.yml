@@ -28,11 +28,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Set up pnpm native binary
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-        with:
-          standalone: true
-
       - name: Set up Vite+
         uses: voidzero-dev/setup-vp@18364cd6654b7cbd8e66ce9e864c858e19681f28 # v1.23.1
         with:
