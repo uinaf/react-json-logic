@@ -12,14 +12,9 @@ export default defineConfig({
     extends: [uinaf],
     env,
     ignorePatterns,
-    options: {
-      typeAware: true,
-      typeCheck: true,
-    },
     rules: {
       "anti-slop/require-safety-comment-for-type-assertion": "off",
       "quality/no-unsafe-dictionary-type": "off",
-      "quality/no-known-value-widening": "off",
       "anti-slop/no-unknown-parameters": "off",
       "anti-slop/no-runtime-typeof": "off",
       "react/refs": "off",
