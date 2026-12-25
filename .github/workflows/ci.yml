@@ -39,7 +39,7 @@ jobs:
 
       - name: Scan
         if: ${{ !cancelled() }}
-        uses: uinaf/.github/.github/actions/scan@64b057e547be8bcbdd617144bf24bb1b199055b3 # v4.4.0
+        uses: uinaf/.github/.github/actions/scan@b1d7cc97216b9a82a340a63c0d33792ccd8108db # v4.5.0
 
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[skip ci]')
