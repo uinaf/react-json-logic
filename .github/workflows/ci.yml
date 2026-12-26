@@ -46,11 +46,6 @@ jobs:
     needs:
       - verify
     permissions:
-      contents: read
+      contents: write
       id-token: write
-    uses: uinaf/.github/.github/workflows/release-npm.yml@82afc821f81e1d022a4e71f7eefe702917242687 # v4.13.1
-    with:
-      pack-command: vp pack
-      working-directory: packages/react-json-logic
-    secrets:
-      UINAF_CI_APP_PRIVATE_KEY: ${{ secrets.UINAF_CI_APP_PRIVATE_KEY }}
+    uses: uinaf/.github/.github/workflows/publish-npm.yml@5f4268347199c4c553f02de23af21d7cebd6355d # v4.14.1
