@@ -39,7 +39,7 @@ jobs:
 
       - name: Scan
         if: ${{ !cancelled() }}
-        uses: uinaf/.github/.github/actions/scan@5f4268347199c4c553f02de23af21d7cebd6355d # v4.14.1
+        uses: uinaf/.github/.github/actions/scan@673c908af2bb38ca2a43758b70be756719116003 # v4.16.0
 
   release:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message, '[skip ci]')
@@ -48,4 +48,4 @@ jobs:
     permissions:
       contents: write
       id-token: write
-    uses: uinaf/.github/.github/workflows/publish-npm.yml@5f4268347199c4c553f02de23af21d7cebd6355d # v4.14.1
+    uses: uinaf/.github/.github/workflows/publish-npm.yml@673c908af2bb38ca2a43758b70be756719116003 # v4.16.0
