@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "tracks": [
+    {
+      "name": "stable",
+      "prefix": "v",
+      "preset": "conventionalcommits",
+      "patch": [],
+      "preOne": false,
+      "latest": true,
+      "title": "{tag}",
+      "notes": "commits",
+      "manifest": "",
+      "assets": [],
+      "package": "react-json-logic",
+      "destination": ""
+    }
+  ]
+}
