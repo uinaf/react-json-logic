@@ -43,7 +43,7 @@
     "prepublishOnly": "vp run build"
   },
   "dependencies": {
-    "@base-ui/react": "^1.6.0",
+    "@base-ui/react": "^1.10.0",
     "json-logic-js": "^2.0.5"
   },
   "devDependencies": {
