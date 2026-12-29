@@ -48,4 +48,4 @@ jobs:
     permissions:
       contents: write
       id-token: write
-    uses: uinaf/.github/.github/workflows/publish-npm.yml@26e9a54a10f63b401f495f2ea224440b25d60d89
+    uses: uinaf/.github/.github/workflows/publish-npm.yml@08d699dd2c62e326e87ef0180515dcdd26755381 # v6.3.2
