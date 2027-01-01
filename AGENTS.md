@@ -9,10 +9,10 @@
 
 Setup and `pnpm verify`: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- Fast loop in `packages/react-json-logic`: `pnpm exec vp check`, `pnpm exec vp test`, and `pnpm exec vp pack`.
-- Package scripts call bare `vp`.
+- Fast loop from the root: `pnpm exec vp run check` and `pnpm run test`. The check builds the library first, because the example imports its types.
+- The root [`vite.config.ts`](vite.config.ts) owns lint and formatting for every package.
 
-Root docs (`AGENTS.md`, `CONTRIBUTING.md`, `README.md`) need `pnpm exec vp fmt --check <file>`; every other change needs `pnpm verify`.
+Every change needs `pnpm verify`. Root docs alone need only `pnpm exec vp fmt --check <file>`.
 
 ## Conventions
 

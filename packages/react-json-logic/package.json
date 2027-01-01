@@ -34,13 +34,9 @@
     "access": "public"
   },
   "scripts": {
-    "build": "vp pack",
     "dev": "vp pack --watch",
-    "test": "vp test",
-    "test:coverage": "vp test --coverage",
-    "check": "vp check",
-    "verify": "vp check && vp pack && vp test --coverage",
-    "prepublishOnly": "vp run build"
+    "test": "vp test run",
+    "prepublishOnly": "vp pack"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -53,7 +49,6 @@
     "@types/node": "^26.1.0",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.0.0",
-    "@uinaf/oxlint-config": "4.0.0",
     "@vitest/coverage-v8": "catalog:",
     "jsdom": "^31.0.0",
     "react": "^19.2.7",
