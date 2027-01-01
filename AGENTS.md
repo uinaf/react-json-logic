@@ -9,7 +9,7 @@
 
 Setup and `pnpm verify`: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-- Fast loop from the root: `pnpm exec vp check` and `pnpm run test`. `pnpm run build` builds the library.
+- Fast loop from the root: `pnpm exec vp run check` and `pnpm run test`. The check builds the library first, because the example imports its types.
 - The root [`vite.config.ts`](vite.config.ts) owns lint and formatting for every package.
 
 Every change needs `pnpm verify`. Root docs alone need only `pnpm exec vp fmt --check <file>`.

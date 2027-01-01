@@ -10,7 +10,7 @@ export default defineConfig({
   run: {
     tasks: {
       build: "vp pack",
-      coverage: "vp test run --coverage",
+      coverage: { command: "vp test run --coverage", dependsOn: ["build"] },
     },
   },
   test: {
