@@ -13,13 +13,8 @@ export default defineConfig({
     env,
     ignorePatterns,
     rules: {
-      "anti-slop/require-safety-comment-for-type-assertion": "off",
-      "quality/no-unsafe-dictionary-type": "off",
-      "anti-slop/no-unknown-parameters": "off",
-      "anti-slop/no-runtime-typeof": "off",
       "react/refs": "off",
       "no-console": "off",
-      "quality/no-unknown-returns": "off",
       "typescript/no-unsafe-type-assertion": "off",
       "unicorn/filename-case": ["error", { case: "kebabCase" }],
     },
