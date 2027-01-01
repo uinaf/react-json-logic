@@ -1,4 +1,3 @@
-import uinaf, { env, ignorePatterns } from "@uinaf/oxlint-config/vite-plus";
 import { defineConfig } from "vite-plus";
 
 export default defineConfig({
@@ -8,18 +7,12 @@ export default defineConfig({
     },
     exports: true,
   },
-  lint: {
-    extends: [uinaf],
-    env,
-    ignorePatterns,
-    rules: {
-      "react/refs": "off",
-      "no-console": "off",
-      "typescript/no-unsafe-type-assertion": "off",
-      "unicorn/filename-case": ["error", { case: "kebabCase" }],
+  run: {
+    tasks: {
+      build: "vp pack",
+      coverage: "vp test run --coverage",
     },
   },
-  fmt: {},
   test: {
     environment: "jsdom",
     globals: true,

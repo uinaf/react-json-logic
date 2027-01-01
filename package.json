@@ -3,16 +3,18 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "vp config --no-agent",
     "build": "vp run react-json-logic#build",
-    "build:example": "vp run -t @react-json-logic/example#build",
+    "build:example": "vp run @react-json-logic/example#build",
     "dev:example": "vp run react-json-logic#build && vp run -r --parallel dev",
     "preview:example": "vp run @react-json-logic/example#preview",
-    "test": "pnpm -r run test",
-    "check": "pnpm -r run check",
-    "verify": "pnpm -r run verify"
+    "test": "vp run react-json-logic#test",
+    "format": "vp fmt",
+    "verify": "vp run ready",
+    "verify:full": "vp run --no-cache ready"
   },
   "devDependencies": {
-    "vite": "catalog:",
+    "@uinaf/oxlint-config": "4.0.0",
     "vite-plus": "catalog:"
   },
   "packageManager": "pnpm@12.31.0"

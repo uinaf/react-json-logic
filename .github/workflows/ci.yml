@@ -35,7 +35,7 @@ jobs:
           cache: true
 
       - name: Verify workspace
-        run: pnpm run verify
+        run: vp run verify:full
 
       - name: Scan
         if: ${{ !cancelled() && github.event_name == 'pull_request' }}

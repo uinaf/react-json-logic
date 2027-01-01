@@ -5,10 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vp dev",
-    "build": "vp build",
-    "preview": "vp preview",
-    "check": "vp check",
-    "verify": "vp check && vp build"
+    "preview": "vp preview"
   },
   "dependencies": {
     "react": "^19.2.7",
@@ -18,9 +15,7 @@
   "devDependencies": {
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.0.0",
-    "@uinaf/oxlint-config": "4.0.0",
     "typescript": "^7.0.2",
-    "vite": "catalog:",
     "vite-plus": "catalog:"
   }
 }
