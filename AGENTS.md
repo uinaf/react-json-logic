@@ -1,18 +1,13 @@
 # AGENTS.md
 
-`react-json-logic`: a headless React component library for building [JsonLogic](http://jsonlogic.com) rules.
-
-- `packages/react-json-logic` is the npm library.
-- `apps/example` is a local demo on `workspace:*`. The public demo on uinaf.dev installs the published package, so it sees a change only after a release.
+`apps/example` uses the local copy of the npm library in `packages/react-json-logic` via `workspace:*`.
+The demo on uinaf.dev uses npm and can pick up changes only after release.
 
 ## Commands
 
-Setup and `pnpm verify`: [CONTRIBUTING.md](CONTRIBUTING.md).
-
+- After [setup](CONTRIBUTING.md), run `pnpm verify`. For root docs alone, `pnpm exec vp fmt --check <file>` suffices.
 - Fast loop from the root: `pnpm exec vp run check` and `pnpm run test`. The check builds the library first, because the example imports its types.
 - The root [`vite.config.ts`](vite.config.ts) owns lint and formatting for every package.
-
-Every change needs `pnpm verify`. Root docs alone need only `pnpm exec vp fmt --check <file>`.
 
 ## Conventions
 

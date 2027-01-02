@@ -10,7 +10,7 @@ Headless: no CSS ships. Built on [Base UI](https://base-ui.com) primitives.
 pnpm add react-json-logic react react-dom
 ```
 
-Requires React 19.
+Requires React and React DOM 19.
 
 ## Usage
 
@@ -35,12 +35,12 @@ function Example() {
 
 | Prop          | Type                                  | Default        | Description                                                                                                               |
 | ------------- | ------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `onChange`    | `(value: JsonLogicValue) => void`     | none           | Called with the updated rule whenever the builder changes.                                                                |
+| `onChange`    | `(value: JsonLogicValue) => void`     | required       | Receives the updated rule. Pass it back as `value`.                                                                       |
 | `value`       | `JsonLogicValue`                      | `""`           | Current rule (controlled).                                                                                                |
 | `data`        | `JsonLogicData \| string`             | `{}`           | Sample data, used by accessor (`var`) field suggestions. Pass an object/array directly or a JSON string (parsed for you). |
 | `onDataError` | `(err: unknown, raw: string) => void` | `console.warn` | Fires when `data` is malformed JSON or parses to a primitive. The same input reports once until `data` changes.           |
 
-`JsonLogicValue` is any rule or primitive value. `JsonLogicData` is
+`JsonLogicValue` covers JSON primitives, arrays and objects, including rules. `JsonLogicData` is
 `Record<string, unknown> | unknown[]`.
 
 ## Building rules in code
@@ -68,11 +68,11 @@ Each factory returns a standard JsonLogic `JsonLogicValue`, which the builder, `
 | String/Array | `in(needle, haystack)`, `cat(...args)`, `merge(...args)`             |
 | Higher-order | `some`, `all`, `none`, `map`, `filter`                               |
 
-`validate(rule)` returns `{ ok: false, errors: [{ path, message }] }` for multi-key operator objects and arity violations.
+`validate(rule)` returns `{ ok: false, errors: [{ path, message }] }` for wrong argument counts and multi-key objects. It treats multi-key objects in arrays (including argument lists) as data and skips their contents.
 
 - Variadic arity follows `json-logic-js`: no maximum, and empty argument lists pass except for `*` (`rule.mul`). A valid rule can still evaluate to `undefined` (empty `and`/`or`), ±infinity (`min`/`max`), or `null` (`if`).
 - Custom operators from `json-logic-js`'s `add_operation` pass; only known operators are arity-checked.
-- `OPERATORS[].fieldCount` limits only the editor's add and remove controls. `rule.add()` evaluates to `0`, and `rule.add(...Array(101).fill(1))` to `101`.
+- `OPERATORS[].fieldCount` limits the editor's add and remove controls. Validation uses those bounds for non-variadic operators only. `rule.add()` evaluates to `0`, and `rule.add(...Array(101).fill(1))` to `101`.
 
 ## Styling
 
