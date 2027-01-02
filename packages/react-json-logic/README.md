@@ -35,7 +35,7 @@ function Example() {
 
 | Prop          | Type                                  | Default        | Description                                                                                                               |
 | ------------- | ------------------------------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `onChange`    | `(value: JsonLogicValue) => void`     | required       | Receives the updated rule. Pass it back as `value`.                                                                       |
+| `onChange`    | `(value: JsonLogicValue) => void`     | required       | Called with the updated rule whenever the builder changes. Pass it back as `value`.                                       |
 | `value`       | `JsonLogicValue`                      | `""`           | Current rule (controlled).                                                                                                |
 | `data`        | `JsonLogicData \| string`             | `{}`           | Sample data, used by accessor (`var`) field suggestions. Pass an object/array directly or a JSON string (parsed for you). |
 | `onDataError` | `(err: unknown, raw: string) => void` | `console.warn` | Fires when `data` is malformed JSON or parses to a primitive. The same input reports once until `data` changes.           |

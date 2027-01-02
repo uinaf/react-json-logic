@@ -5,7 +5,7 @@ The demo on uinaf.dev uses npm and can pick up changes only after release.
 
 ## Commands
 
-- After [setup](CONTRIBUTING.md), run `pnpm verify`. For root docs alone, `pnpm exec vp fmt --check <file>` suffices.
+- Run `pnpm verify` for every change ([setup](CONTRIBUTING.md)). For root docs alone, `pnpm exec vp fmt --check <file>` suffices.
 - Fast loop from the root: `pnpm exec vp run check` and `pnpm run test`. The check builds the library first, because the example imports its types.
 - The root [`vite.config.ts`](vite.config.ts) owns lint and formatting for every package.
 
